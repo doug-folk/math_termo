@@ -37,6 +37,10 @@
 | TESAO | 6.01 | 3 | 5 |
 | SACRO | 6.00 | 2 | 5 |
 
+Interpretação dos campos:
+- **Entropy (bits)**: média de informação do primeiro palpite; 6 bits significam eliminar ~98% dos segredos logo após o feedback inicial.
+- **Vogais / Letras únicas**: todos os melhores starters têm 5 letras diferentes e pelo menos 2 vogais, maximizando cobertura de padrões.
+
 ### 4.2 Piores palavras
 | Palavra | Entropia (bits) | Vogais | Letras únicas |
 | --- | --- | --- | --- |
@@ -58,7 +62,8 @@
 Observações:
 - Todos os starters de alta entropia têm 5 letras distintas e pelo menos 2 vogais, maximizando a cobertura inicial.
 - As palavras piores concentram letras repetidas ou raras (X, Z, J), o que reduz drasticamente a informação coletada no primeiro palpite.
-- Mesmo com heurística gulosa simples, os melhores starters resolvem >99,8% dos jogos em até 6 tentativas.
+- O campo “Distribuição” mostra quantas palavras foram resolvidas em cada tentativa: p.ex. `TARSO` acertou 1 palavra no 1º chute, 141 no 2º, 723 no 3º etc.
+- Mesmo com heurística gulosa simples, os melhores starters resolvem >99,8% dos jogos em até 6 tentativas e raramente chegam à 6ª jogada.
 
 ## 5. Aplicações da mesma lógica em outras áreas
 - **Diagnóstico e testes adaptativos:** escolher exames/perguntas que maximizem a entropia reduz o número médio de passos para identificar doenças ou avaliar níveis de proficiência.
