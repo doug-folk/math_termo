@@ -28,6 +28,7 @@ Repositório dedicado ao projeto acadêmico que aplica Matemática e Teoria da I
    ```bash
    python scripts/run_metrics.py      # rankings por entropia
    python scripts/run_simulation.py   # simulação completa das partidas
+   python scripts/generate_plots.py   # gráficos em reports/figures/
    ```
 
 ### Windows (PowerShell)
@@ -45,6 +46,7 @@ Repositório dedicado ao projeto acadêmico que aplica Matemática e Teoria da I
    ```powershell
    python scripts/run_metrics.py
    python scripts/run_simulation.py
+   python scripts/generate_plots.py
    ```
 
 Em ambos os casos, os resultados aparecem em `reports/` e o relatório consolidado em `docs/`.
@@ -60,6 +62,7 @@ docker build -t termo-info .
 make docker-build
 make docker-metrics        # gera relatórios
 make docker-simulation     # roda as partidas
+make docker-plots          # figuras em reports/figures
 ```
 
 No Windows, caso não tenha `make`, use os comandos equivalentes:
@@ -72,10 +75,16 @@ No Windows, caso não tenha `make`, use os comandos equivalentes:
   ```powershell
   docker run --rm -v ${PWD}/reports:/app/reports termo-info python scripts/run_simulation.py
   ```
+- Gráficos:
+  ```powershell
+  docker run --rm -v ${PWD}/reports:/app/reports termo-info python scripts/generate_plots.py
+  ```
 
 Em shells POSIX (Linux/macOS) o volume pode ser montado com:
 ```bash
 docker run --rm -v $(pwd)/reports:/app/reports termo-info python scripts/run_metrics.py
+docker run --rm -v $(pwd)/reports:/app/reports termo-info python scripts/run_simulation.py
+docker run --rm -v $(pwd)/reports:/app/reports termo-info python scripts/generate_plots.py
 ```
 
 Em qualquer sistema o diretório local `reports/` recebe os CSVs gerados dentro do container.

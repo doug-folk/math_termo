@@ -1,7 +1,7 @@
 IMAGE_NAME ?= termo-info
 PROJECT_ROOT := $(shell pwd)
 
-.PHONY: docker-build docker-shell docker-metrics docker-simulation
+.PHONY: docker-build docker-shell docker-metrics docker-simulation docker-plots
 
 docker-build:
 	docker build -t $(IMAGE_NAME) .
@@ -22,3 +22,9 @@ docker-simulation:
 		-v $(PROJECT_ROOT)/reports:/app/reports \
 		$(IMAGE_NAME) \
 		python scripts/run_simulation.py
+
+docker-plots:
+	docker run --rm \
+		-v $(PROJECT_ROOT)/reports:/app/reports \
+		$(IMAGE_NAME) \
+		python scripts/generate_plots.py
