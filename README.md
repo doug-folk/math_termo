@@ -12,10 +12,41 @@ Repositório dedicado ao projeto acadêmico que aplica Matemática e Teoria da I
 - `notebooks/`: explorações adicionais e visualizações.
 - `configs/`: arquivos de configuração/parametrização dos experimentos.
 
-## Próximos passos
-1. Popular `data/raw/` com as listas de palavras do Termo e normalizá-las.
-2. Implementar o motor do jogo e as funções de filtragem em `src/`.
-3. Desenvolver as métricas de entropia/cobertura e simulações completas.
-4. Documentar toda a metodologia em `docs/` e preparar material de apresentação.
+## Como executar localmente
+1. Crie um ambiente virtual e instale as dependências:
+   ```bash
+   python3 -m venv .venv
+   . .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+2. Gere a wordlist normalizada (caso ainda não exista):
+   ```bash
+   python scripts/prepare_data.py
+   ```
+3. Rode as análises:
+   ```bash
+   python scripts/run_metrics.py      # rankings por entropia
+   python scripts/run_simulation.py   # simulação completa das partidas
+   ```
+4. Consulte as saídas em `reports/` e o relatório em `docs/`.
+
+## Uso com Docker
+Todas as dependências estão encapsuladas em um container baseado em `python:3.12-slim`.
+
+```bash
+# construir a imagem
+make docker-build        # ou: docker build -t termo-info .
+
+# abrir um shell interativo no container
+make docker-shell
+
+# gerar métricas e rankings (resultados saem em ./reports)
+make docker-metrics
+
+# executar a simulação completa
+make docker-simulation
+```
+
+Os comandos `docker-` montam o diretório local `reports/` no container para que as tabelas CSV fiquem disponíveis fora da imagem.
 
 Sinta-se à vontade para ajustar a estrutura conforme necessário; este ponto de partida facilita organizar o desenvolvimento e a entrega do projeto.
