@@ -13,6 +13,7 @@ Repositório dedicado ao projeto acadêmico que aplica Matemática e Teoria da I
 - `configs/`: arquivos de configuração/parametrização dos experimentos.
 
 ## Como executar localmente
+### Linux / macOS
 1. Crie um ambiente virtual e instale as dependências:
    ```bash
    python3 -m venv .venv
@@ -28,25 +29,55 @@ Repositório dedicado ao projeto acadêmico que aplica Matemática e Teoria da I
    python scripts/run_metrics.py      # rankings por entropia
    python scripts/run_simulation.py   # simulação completa das partidas
    ```
-4. Consulte as saídas em `reports/` e o relatório em `docs/`.
+
+### Windows (PowerShell)
+1. Crie e ative o ambiente virtual:
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+2. Gere a wordlist:
+   ```powershell
+   python scripts/prepare_data.py
+   ```
+3. Execute as análises:
+   ```powershell
+   python scripts/run_metrics.py
+   python scripts/run_simulation.py
+   ```
+
+Em ambos os casos, os resultados aparecem em `reports/` e o relatório consolidado em `docs/`.
 
 ## Uso com Docker
 Todas as dependências estão encapsuladas em um container baseado em `python:3.12-slim`.
 
 ```bash
-# construir a imagem
-make docker-build        # ou: docker build -t termo-info .
+# construir a imagem (Linux/macOS)
+docker build -t termo-info .
 
-# abrir um shell interativo no container
-make docker-shell
-
-# gerar métricas e rankings (resultados saem em ./reports)
-make docker-metrics
-
-# executar a simulação completa
-make docker-simulation
+# (opcional) usando Makefile em Linux/macOS
+make docker-build
+make docker-metrics        # gera relatórios
+make docker-simulation     # roda as partidas
 ```
 
-Os comandos `docker-` montam o diretório local `reports/` no container para que as tabelas CSV fiquem disponíveis fora da imagem.
+No Windows, caso não tenha `make`, use os comandos equivalentes:
+
+- Métricas (PowerShell):
+  ```powershell
+  docker run --rm -v ${PWD}/reports:/app/reports termo-info python scripts/run_metrics.py
+  ```
+- Simulação:
+  ```powershell
+  docker run --rm -v ${PWD}/reports:/app/reports termo-info python scripts/run_simulation.py
+  ```
+
+Em shells POSIX (Linux/macOS) o volume pode ser montado com:
+```bash
+docker run --rm -v $(pwd)/reports:/app/reports termo-info python scripts/run_metrics.py
+```
+
+Em qualquer sistema o diretório local `reports/` recebe os CSVs gerados dentro do container.
 
 Sinta-se à vontade para ajustar a estrutura conforme necessário; este ponto de partida facilita organizar o desenvolvimento e a entrega do projeto.
