@@ -7,6 +7,7 @@ correta de letras).
 from __future__ import annotations
 
 from collections import Counter
+from functools import lru_cache
 from enum import IntEnum
 from typing import Iterable, List, Sequence
 
@@ -39,23 +40,26 @@ def score_guess(secret: str, guess: str) -> str:
 
     target = normalize(secret)
     attempt = normalize(guess)
-
     if len(target) != len(attempt):
         raise ValueError("Segredo e palpite precisam ter o mesmo tamanho.")
+    return _score_guess_cached(target, attempt)
 
-    n = len(target)
+
+@lru_cache(maxsize=None)
+def _score_guess_cached(secret: str, guess: str) -> str:
+    """Versão cacheada que assume entradas normalizadas."""
+
+    n = len(secret)
     result: List[int] = [Feedback.ABSENT] * n
     remaining = Counter()
 
-    # Primeiro passa: marca verdes e contabiliza letras não utilizadas do segredo
-    for idx, (t_char, g_char) in enumerate(zip(target, attempt)):
+    for idx, (t_char, g_char) in enumerate(zip(secret, guess)):
         if g_char == t_char:
             result[idx] = Feedback.CORRECT
         else:
             remaining[t_char] += 1
 
-    # Segunda passa: marca amarelos respeitando a contagem de letras restantes
-    for idx, g_char in enumerate(attempt):
+    for idx, g_char in enumerate(guess):
         if result[idx] == Feedback.CORRECT:
             continue
         if remaining[g_char] > 0:
