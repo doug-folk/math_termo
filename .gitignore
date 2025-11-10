@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+.env.local
+.DS_Store
+reports/*.csv
+reports/*.json
+reports/*.png
+notebooks/.ipynb_checkpoints/
+data/processed/
+data/interim/
